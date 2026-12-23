@@ -1,0 +1,32 @@
+[
+  {
+    "id": 2,
+    "status": "unpaid",
+    "description": "Monthly hosting charges - October",
+    "date": "2026-10-05"
+  },
+  {
+    "id": 4,
+    "status": "unpaid",
+    "description": "Mobile app UI design - milestone 1",
+    "date": "2026-10-14"
+  },
+  {
+    "id": 6,
+    "status": "unpaid",
+    "description": "API integration and testing",
+    "date": "2026-10-22"
+  },
+  {
+    "id": 8,
+    "status": "unpaid",
+    "description": "Annual maintenance contract",
+    "date": "2026-11-08"
+  },
+  {
+    "id": 10,
+    "status": "unpaid",
+    "description": "Backend development - final milestone",
+    "date": "2026-11-24"
+  }
+]

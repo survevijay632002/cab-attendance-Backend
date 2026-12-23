@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+
+model role {
+  id String @id @default(uuid())
+  roleId String @unique
+  roleName String
+  roleType String
+  user User[]
+}
+
+model User {
+  id         String   @id @default(uuid())
+  driverId String? @unique
+  username   String 
+  email      String   @unique
+  password   String   
+  updatedAt  DateTime @default(now()) @updatedAt
+  createdAt  DateTime @default(now())
+  isDeleted Boolean  @default(false)
+  roleId String
+ 
+ driver  Driver? @relation(fields: [driverId],references: [id])
+  role  role?  @relation(references: [roleId] ,fields: [roleId],onDelete: Cascade )
+  @@index([id,email])
+  @@map("user")
+}
+
+
+
+
+model Driver {
+  id String @id @default(uuid())
+  fristName String 
+  middleName String
+  lastName String
+  phoneNo String
+  address String
+  pinCode String
+  carNumber String @unique
+  licenseNo String @unique
+  panNO String @unique
+  addharNO String @unique
+  location String
+  carWorkingLocation  String  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  user               User? 
+}
+
