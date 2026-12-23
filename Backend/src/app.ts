@@ -66,19 +66,19 @@ const serverStart = (app: Application): void => {
 };
 
 const configRoute = (app: Application) => {
-  app.get("/", (req, res) => {
-    const stream = fs.createReadStream("./src/files/sample.txt");
+  // app.get("/", (req, res) => {
+  //   const stream = fs.createReadStream("./src/files/sample.txt");
 
-    stream.on("data", (chunk) => {
-      console.log("Chunk aala:", chunk.length);
-      res.setHeader("Content-Type", "text/plain");
-      stream.pipe(res);
-    });
+  //   stream.on("data", (chunk) => {
+  //     console.log("Chunk aala:", chunk.length);
+  //     res.setHeader("Content-Type", "text/plain");
+  //     stream.pipe(res);
+  //   });
 
-    stream.on("end", () => {
-      console.log("File vachun zali");
-    });
-  });
+  //   stream.on("end", () => {
+  //     console.log("File vachun zali");
+  //   });
+  // });
 
   // app.get('/', (req, res) => {
   //   const strem = Stream.Writable
